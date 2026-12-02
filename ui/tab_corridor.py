@@ -340,7 +340,6 @@ def render_hotspot_map(
             unsafe_allow_javascript=True,
         )
 
-
 def render_site_details(site: dict) -> None:
     state = st.session_state
     custom_site = site["kind"] == "coordinates"
@@ -349,7 +348,6 @@ def render_site_details(site: dict) -> None:
             st.subheader("Active site", anchor=False)
             st.caption("Select a map pin, choose a benchmark, or use Find site to see its details here.")
             return
-
         with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
             st.subheader(site["name"], anchor=False)
             if custom_site and st.button("Clear GPS site", key="btn_t2_clear"):
@@ -475,7 +473,6 @@ def render_assessment_result(result: dict, site_id: str) -> None:
                 for protocol, _ in remed["protocols"]:
                     st.markdown(f"- {protocol}")
 
-
 @st.fragment
 def render_tab_corridor(cb_model=None, hotspot_mtime: float = 0.0) -> None:
     hotspots = load_regional_hotspots(hotspot_mtime)
@@ -569,7 +566,6 @@ def render_tab_corridor(cb_model=None, hotspot_mtime: float = 0.0) -> None:
 
         with st.container(key="gis_explorer", gap=None):
             map_column, site_column = st.columns([2, 1], gap="small")
-
         with map_column, st.container(key="gis_map_card", border=True, gap=None):
             render_hotspot_map(
                 filtered, active_hotspot, custom_site, scope_mode, default_camera,

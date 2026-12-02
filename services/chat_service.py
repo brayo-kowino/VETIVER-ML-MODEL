@@ -31,7 +31,6 @@ def conversational_reply(question: str) -> str | None:
         )
     return None
 
-
 def answer_research_question(
     question: str,
     *,
