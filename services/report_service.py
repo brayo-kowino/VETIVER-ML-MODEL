@@ -20,6 +20,20 @@ ENGINEERING_DISCLAIMER_LINES = [
 ]
 
 
+def export_chat_markdown (chat_history: list[dict]) -> str:
+    """Export a chat history to Markdown format."""
+    lines = ["# Chat History", ""]
+    for entry in chat_history:
+        role = entry.get("role", "unknown").capitalize()
+        content = entry.get("content", "")
+        lines.append(f"## {role}")
+        lines.append("")
+        lines.append(content)
+        lines.append("")
+    return "\n".join(lines)
+
+
+
 def generate_suitability_report(
     inputs: dict,
     prediction: int,
