@@ -112,7 +112,7 @@ st.markdown("""
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
 
-    /* Executive Verdict Banners */
+    /* Verdict Banners */
     .verdict-banner-suitable {
         background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
         border: 1.5px solid #86EFAC;
@@ -1618,7 +1618,7 @@ with tab1:
                 icon=":material/block:",
             )
 
-        # 1. Executive Banner
+        # 1. Verdict Banner
         if pred == 1:
             kpi_bio = assessment.get("biomechanics") or calculate_biomechanical_metrics(assessment.get("inputs", {}))
             st.markdown(f"""
@@ -1626,7 +1626,7 @@ with tab1:
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
                         <div>
                             <span style="background: #16A34A; color: white; font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.05em;">Positive Geotechnical Match</span>
-                            <h2 style="color: #14532D; margin: 10px 0 6px 0; font-size: 1.55rem; font-weight: 800;">VERDICT: SUITABLE FOR VETIVER BIO-ENGINEERING</h2>
+                            <h2 style="color: #14532D; margin: 10px 0 6px 0; font-size: 1.55rem; font-weight: 800;">VERDICT: SUITABLE FOR VETIVER APPLICATIONS</h2>
                             <p style="color: #166534; font-size: 0.95rem; margin: 0; line-height: 1.45;">{kpi_bio.get('summary_desc', 'Site parameters align with empirical stabilization baselines. Conditions support deep root anchoring without critical chemical or moisture limits.')}</p>
                         </div>
                         <div style="text-align: right; min-width: 140px;">

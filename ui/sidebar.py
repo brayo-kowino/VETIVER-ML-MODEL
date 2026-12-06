@@ -10,68 +10,6 @@ def render_sidebar(cb_model) -> None:
         st.caption("Geotechnical Site Assessment · 3D GIS Studio · AI Consultation ")
         st.divider()
 
-        st.markdown("##### System Readiness")
-        if cb_model:
-            ml_card = ("ready", "check_circle", "ML Model", "Ready")
-        else:
-            ml_card = ("offline", "error", "ML Model", "Offline")
-
-        ai_card = ("idle", "smart_toy", "Vetiver AI", "On demand")
-
-        def readiness_card(card):
-            tone, icon, title, status = card
-            colors = {
-                "ready": ("#DCFCE7", "#166534", "#15803D"),
-                "idle": ("#F1F5F9", "#334155", "#475569"),
-                "offline": ("#FEE2E2", "#991B1B", "#DC2626"),
-            }
-            background, text_color, icon_color = colors[tone]
-            if icon == "check_circle":
-                icon_svg = (
-                    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
-                    '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>'
-                    '<path d="M7.5 12.2l3 3 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-                    '</svg>'
-                )
-            elif icon == "error":
-                icon_svg = (
-                    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
-                    '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>'
-                    '<path d="M12 7v6M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
-                    '</svg>'
-                )
-            else:
-                icon_svg = (
-                    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
-                    '<rect x="4" y="6" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>'
-                    '<path d="M9 10h6M9 14h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
-                    '</svg>'
-                )
-            return (
-                f'<div class="readiness-card" style="background:{background};">'
-                f'<span class="readiness-icon" style="color:{icon_color};">'
-                f'{icon_svg}'
-                '</span>'
-                f'<span class="readiness-copy" style="color:{text_color};">'
-                f'<span class="readiness-title" style="white-space:nowrap;">{title}</span>'
-                f'<strong class="readiness-status" style="color:{text_color};">{status}</strong>'
-                '</span>'
-                '</div>'
-            )
-
-        readiness_col1, readiness_col2 = st.columns(2)
-        with readiness_col1:
-            st.markdown(
-                readiness_card(ml_card),
-                unsafe_allow_html=True,
-            )
-        with readiness_col2:
-            st.markdown(
-                readiness_card(ai_card),
-                unsafe_allow_html=True,
-            )
-
-        st.divider()
         st.markdown("##### How to Use")
         st.caption(
             "1. **Select Site:** Enter GPS coords or pick a corridor in Tab 1 or Tab 2.\n\n"
